@@ -13,8 +13,8 @@ body{background:var(--plum);color:var(--champ);font-family:Poppins,sans-serif;fo
 h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
 .script{font-family:'Great Vibes',cursive;color:var(--blush)}
 img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
-section{position:relative;padding:12vh 5vw;overflow:hidden}
-h2{font-size:clamp(2rem,6vw,4rem);text-align:center;margin-bottom:6vh;background:linear-gradient(90deg,var(--rose),var(--blush),var(--champ),var(--rose));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
+section{position:relative;padding:7vh 5vw;overflow:hidden}
+h2{font-size:clamp(2rem,6vw,4rem);text-align:center;margin-bottom:4vh;background:linear-gradient(90deg,var(--rose),var(--blush),var(--champ),var(--rose));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
 @keyframes shim{to{background-position:300%}}
 #bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(120deg,#0d0714,#2b0f33,#4a1630,#0d0714);background-size:400% 400%;animation:bgm 18s ease infinite}
 @keyframes bgm{50%{background-position:100% 50%}}
@@ -54,12 +54,12 @@ button:active{transform:scale(.94)}
 .card b{display:block;font-size:3.5rem;font-family:'Playfair Display';color:var(--blush)}
 .card b.flip{animation:fp .5s}
 @keyframes fp{from{transform:rotateX(-90deg);opacity:0}}
-#tw{text-align:center;margin-top:5vh;font-size:1.2rem;min-height:2em}
+#tw{text-align:center;margin-top:3vh;font-size:1.2rem;min-height:2em}
 /* reveal */
-.rv{opacity:0;transform:translateY(60px) scale(.96);clip-path:inset(0 0 100% 0);transition:all 1.2s var(--ease)}
-.rv.in{opacity:1;transform:none;clip-path:inset(0)}
+.rv{opacity:0;transform:translateY(40px) scale(.96);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
 /* timeline */
-#story{padding:0;height:400vh;overflow:visible}
+#story{padding:0;height:300vh;overflow:visible}
 #stick{position:sticky;top:0;height:100dvh;overflow:hidden;display:flex;align-items:center}
 #track{display:flex;gap:6vw;padding:0 10vw;will-change:transform}
 .ch{flex:0 0 min(80vw,420px);position:relative}
@@ -77,10 +77,10 @@ button:active{transform:scale(.94)}
 .fi>div{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;overflow:hidden}
 .bk{transform:rotateY(180deg);background:linear-gradient(160deg,var(--violet),#c9184a);display:grid;place-items:center;padding:1rem;text-align:center;font-family:'Playfair Display';font-size:1.05rem}
 /* gallery */
-.row{display:flex;gap:1rem;width:max-content;margin-bottom:1rem}
+.row{display:flex;gap:1rem;width:max-content;margin-bottom:.6rem}
 .row .t{width:clamp(120px,22vw,220px);aspect-ratio:3/4;background:#fff;padding:6px 6px 22px;border-radius:4px;cursor:pointer;transition:transform .4s}
 .row .t:hover{transform:scale(1.08) rotate(0)!important}
-.mas{columns:2 140px;gap:.8rem;max-width:1000px;margin:6vh auto 0}
+.mas{columns:2 140px;gap:.8rem;max-width:1000px;margin:3vh auto 0}
 @media(min-width:700px){.mas{columns:4}}
 .mas div{margin-bottom:.8rem;border-radius:12px;overflow:hidden;cursor:pointer;break-inside:avoid;transition:box-shadow .4s,transform .4s}
 .mas div img{height:auto;transition:transform .6s}
@@ -91,25 +91,30 @@ button:active{transform:scale(.94)}
 @keyframes zoom{from{transform:scale(.6);opacity:0}}
 #lb button{position:absolute;padding:.6rem 1rem;animation:none}
 /* video */
-.vw{max-width:800px;margin:0 auto 3rem;padding:4px;border-radius:24px;background:conic-gradient(from var(--a,0deg),var(--blush),var(--violet),var(--rose),var(--blush));animation:spin 5s linear infinite}
+.vwrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;align-items:flex-start}
+.vw{width:min(100%,340px);margin:0;padding:4px;border-radius:24px;background:conic-gradient(from var(--a,0deg),var(--blush),var(--violet),var(--rose),var(--blush));animation:spin 5s linear infinite}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes spin{to{--a:360deg}}
-video{width:100%;border-radius:20px;display:block;background:#000}
+video{width:100%;max-height:78dvh;object-fit:contain;border-radius:20px;display:block;background:#000}
 /* letter */
 #env{max-width:420px;margin:auto;text-align:center;cursor:pointer}
 #env .e{font-size:6rem;animation:flt 2s infinite alternate}
-#let{max-width:640px;margin:2rem auto 0;font-family:'Great Vibes';font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.5;color:var(--champ);min-height:10em;white-space:pre-wrap}
+#let{max-width:640px;margin:1.2rem auto 0;font-family:'Great Vibes';font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.5;color:var(--champ);white-space:pre-wrap;min-height:8em}
 #let:after{content:'|';animation:bl 1s infinite}
 @keyframes bl{50%{opacity:0}}
 /* surprises */
 .sur{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;align-items:center}
 #star{font-size:3.5rem;cursor:pointer;animation:glow 2s infinite;background:none;box-shadow:none;border-radius:50%}
-#msg{text-align:center;font-family:'Great Vibes';font-size:2rem;margin-top:2rem;min-height:3rem;color:var(--blush)}
-#fin{height:100dvh;display:grid;place-items:center;text-align:center;padding:0}
-#fin .bgimg{position:absolute;inset:0;filter:brightness(.4);animation:ken 25s infinite alternate}
+#msg{text-align:center;font-family:'Great Vibes';font-size:2rem;margin-top:1rem;min-height:2.5rem;color:var(--blush)}
+#fin{height:calc(100dvh - 3.5rem);min-height:480px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 5vw 9vh}
+#fin:before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to top,#0d0714 4%,#0d0714cc 22%,#0d071400 60%)}
+#fin>div:not(.bgimg){position:relative;z-index:2}
+#fin .bgimg{position:absolute;inset:0;filter:brightness(.85);animation:kenf 25s ease-in-out infinite alternate}
+#fin .bgimg img{object-position:center 8%}
+@keyframes kenf{from{transform:scale(1)}to{transform:scale(1.06)}}
 #fin h2{position:relative;-webkit-text-fill-color:transparent}
 #fin .big{position:relative;font-size:clamp(2.5rem,8vw,5rem);animation:beat 1s infinite}
-footer{text-align:center;padding:3rem;opacity:.7}
+footer{text-align:center;padding:1rem;height:3.5rem;opacity:.7;font-size:.85rem}
 .heart{position:fixed;pointer-events:none;z-index:98;animation:up 2s forwards}
 @keyframes up{to{transform:translate(var(--dx),-180px) rotate(var(--rt)) scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
@@ -137,8 +142,8 @@ footer{text-align:center;padding:3rem;opacity:.7}
 <div class="mas" id="mas" style="padding:0 3vw"></div></section>
 
 <section><h2>Moments in motion</h2>
-<div class="vw rv"><video src="assets/video/video-01.mp4" controls playsinline preload="metadata"></video></div>
-<div class="vw rv"><video src="assets/video/video-02.mp4" controls playsinline preload="metadata"></video></div></section>
+<div class="vwrap"><div class="vw rv"><video src="assets/video/video-01.mp4" controls playsinline preload="metadata"></video></div>
+<div class="vw rv"><video src="assets/video/video-02.mp4" controls playsinline preload="metadata"></video></div></div></section>
 
 <section><h2>A letter for you</h2>
 <div id="env"><div class="e">💌</div><p>Tap to open</p></div><div id="let"></div></section>
@@ -194,7 +199,7 @@ let x1=0,x2=-2000,v=0,ls=scrollY;
  const a=$('#r1'),b=$('#r2');if(-x1>a.scrollWidth/2)x1=0;if(x2>0)x2=-b.scrollWidth/3;
  a.style.transform=`translateX(${x1}px)`;b.style.transform=`translateX(${x2}px)`;requestAnimationFrame(m)})();
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 // lightbox
 let cur=1;const lb=$('#lb'),li2=$('#lb img');
